@@ -1,0 +1,59 @@
+.emb-pulse { transform-box: fill-box; transform-origin: center; animation: emb-pulse 2.4s ease-in-out infinite; }
+@keyframes emb-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.55); opacity: 0.55; } }
+.emb-scan { animation: emb-scan 3.4s cubic-bezier(.76,0,.24,1) infinite; }
+@keyframes emb-scan { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(130px); opacity: 0; } }
+.emb-wave { animation: emb-wave 3s linear infinite; }
+@keyframes emb-wave { to { transform: translateX(-60px); } }
+.emb-rain { animation: emb-rain 1.1s linear infinite; }
+@keyframes emb-rain { from { transform: translate(0, -30px); } to { transform: translate(-8px, 40px); } }
+.emb-bar { transform-box: fill-box; transform-origin: bottom; animation: emb-bar 2.2s ease-in-out infinite; }
+@keyframes emb-bar { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.88); } }
+.emb-pop { animation: emb-pop 2.6s ease-in-out infinite; }
+@keyframes emb-pop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.emb-float { animation: emb-float 4s ease-in-out infinite; }
+@keyframes emb-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+.emb-draw { stroke-dasharray: 1; animation: emb-draw 4s cubic-bezier(.76,0,.24,1) infinite; }
+@keyframes emb-draw { 0% { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } }
+.emb-spin { transform-box: view-box; transform-origin: 100px 100px; animation: emb-spin 40s linear infinite; }
+.emb-spin-rev { transform-box: view-box; transform-origin: 100px 100px; animation: emb-spin 26s linear infinite reverse; }
+@keyframes emb-spin { to { transform: rotate(360deg); } }
+.emb-breathe { animation: emb-breathe 3s ease-in-out infinite; }
+@keyframes emb-breathe { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+.emb-dash { animation: emb-dash 1.2s linear infinite; }
+@keyframes emb-dash { to { stroke-dashoffset: -20; } }
+.emb-scan-x { animation: emb-scan-x 1.8s cubic-bezier(.76,0,.24,1) infinite alternate; }
+@keyframes emb-scan-x { from { transform: translateY(0); } to { transform: translateY(30px); } }
+.emb-turn { opacity: 0; animation: emb-turn 10s linear infinite; }
+@keyframes emb-turn { 0% { opacity: 0; } 3%, 18% { opacity: 1; } 21%, 100% { opacity: 0; } }
+.emb-decode { transform-box: fill-box; transform-origin: left; animation: emb-decode 8s linear infinite; }
+@keyframes emb-decode { 0% { transform: scaleX(0); } 62%, 94% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.emb-playhead { animation: emb-playhead 8s linear infinite; }
+@keyframes emb-playhead { 0% { transform: translateX(0); opacity: 1; } 62% { transform: translateX(160px); opacity: 1; } 68%, 100% { transform: translateX(160px); opacity: 0; } }
+.emb-ring { transform: scale(0); animation: emb-ring 4.8s linear infinite; }
+@keyframes emb-ring { 0% { transform: scale(0.02); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.emb-shake { animation: emb-shake 4.8s linear infinite; }
+@keyframes emb-shake { 0%, 18%, 38%, 100% { transform: translate(0, 0); } 21%, 29% { transform: translate(-0.9px, 0.4px); } 25%, 33% { transform: translate(0.9px, -0.4px); } }
+.emb-year { transform-box: view-box; transform-origin: 100px 98px; animation: emb-spin 16s linear infinite; }
+.emb-glow { transform-box: fill-box; transform-origin: center; animation: emb-glow 4s ease-in-out infinite; }
+@keyframes emb-glow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.emb-read { animation: emb-read 7s linear infinite; }
+@keyframes emb-read { 0% { transform: translateY(0); opacity: 0; } 4% { opacity: 1; } 50% { transform: translateY(146px); opacity: 1; } 54%, 100% { transform: translateY(146px); opacity: 0; } }
+.emb-fill-1 { animation: emb-fill-1 7s linear infinite; }
+.emb-fill-2 { animation: emb-fill-2 7s linear infinite; }
+.emb-fill-3 { animation: emb-fill-3 7s linear infinite; }
+.emb-fill-4 { animation: emb-fill-4 7s linear infinite; }
+@keyframes emb-fill-1 { 0%, 12% { opacity: 0; } 14%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes emb-fill-2 { 0%, 26% { opacity: 0; } 28%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes emb-fill-3 { 0%, 41% { opacity: 0; } 43%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes emb-fill-4 { 0%, 55% { opacity: 0; } 58%, 95% { opacity: 1; } 100% { opacity: 0; } }
+.emb-feed-out { animation: emb-feed-out 6s steps(13) infinite; }
+@keyframes emb-feed-out { 0% { transform: translateY(-78px); } 70%, 100% { transform: translateY(0); } }
+.emb-feed-in { animation: emb-feed-in 6s steps(13) infinite; }
+@keyframes emb-feed-in { 0% { transform: translateY(0); } 60%, 90% { transform: translateY(44px); } 100% { transform: translateY(44px); } }
+.emb-ink { animation: emb-ink 2.4s linear infinite; }
+@keyframes emb-ink { to { transform: translateX(20px); } }
+.emb-record { transform-box: view-box; transform-origin: 0 0; animation: emb-spin 5s linear infinite; }
+.emb-progress { stroke-dasharray: 1; animation: emb-progress 12s linear infinite; }
+@keyframes emb-progress { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.emb-lyrics { animation: emb-lyrics 12s cubic-bezier(.76,0,.24,1) infinite; }
+@keyframes emb-lyrics { 0%, 18% { transform: translateY(0); } 25%, 43% { transform: translateY(-20px); } 50%, 68% { transform: translateY(-40px); } 75%, 93% { transform: translateY(-60px); } 100% { transform: translateY(-80px); } }
