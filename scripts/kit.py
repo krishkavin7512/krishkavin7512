@@ -20,64 +20,66 @@ from fontTools.ttLib import TTFont
 ROOT = Path(os.path.abspath(__file__)).parent.parent
 VENDOR = ROOT / "vendor"
 
-CREAM, INK, NIGHT = "#eeeae1", "#0e0e11", "#07080c"
+CREAM, INK = "#eeeae1", "#0e0e11"
 BLUE, BLUE_SOFT = "#3346ff", "#7d88ff"
 
+# Nothing has a background of its own, so these sit straight on GitHub's dark and light pages.
 THEMES = {
-    "dark": dict(bg=("#171d3d", NIGHT), panel="#0b0d14", fg=CREAM, blue=BLUE_SOFT, edge="#2c3470",
-                 line="#262a35", sub="#a5a3a0", dim="#8b8f9c", block=CREAM, block_text=INK, block_edge="#c9c4b8"),
-    "light": dict(bg=("#f6f3ec", "#e6e1d5"), panel="#f6f3ec", fg=INK, blue=BLUE, edge="#cfcabd",
-                  line="#d8d3c7", sub="#55524c", dim="#6b675f", block="#ffffff", block_text=INK, block_edge="#d5d0c4"),
+    "dark": dict(fg=CREAM, sub="#a3a5ad", dim="#7d818c", blue=BLUE_SOFT, line="#262b36"),
+    "light": dict(fg=INK, sub="#55565c", dim="#7a7b80", blue=BLUE, line="#dfe0e4"),
 }
 
-# family -> file. All three are under the SIL Open Font License.
-FONTS = {"MS": "MonaSans-WideExtraBold.ttf", "IS": "InstrumentSerif-Italic.ttf", "GM": "GeistMono-Medium.ttf"}
-STACKS = {"MS": "MS,'Arial Black',Arial,sans-serif", "IS": "IS,'Iowan Old Style',Georgia,serif",
-          "GM": "GM,ui-monospace,Menlo,Consolas,monospace"}
+# family -> file, plus a second file for letters the first one lacks. All under the SIL Open Font License.
+FONTS = {"MR": ("MonaSans-Regular.woff2",), "MM": ("MonaSans-Medium.woff2", "MonaSans-Medium-ext.woff2"), "IS": ("InstrumentSerif-Italic.ttf",)}
+SANS = "'Segoe UI',-apple-system,Helvetica,Arial,sans-serif"
 
-BASE_CSS = "".join(f".{k}{{font-family:{v}}}" for k, v in STACKS.items()) + (
-    ".IS{font-style:italic}"
-    ".in{animation:in .7s cubic-bezier(.22,1,.36,1) both}"
-    "@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}"
+BASE_CSS = (f".MR{{font-family:MR,{SANS}}}.MM{{font-family:MM,{SANS};font-weight:500}}.IS{{font-family:IS,Georgia,serif;font-style:italic}}"
     ".ink{animation:ink .01s linear both}@keyframes ink{from{opacity:0}to{opacity:1}}"
-    ".pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}"
-    "@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}"
+    ".pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}"
+    "@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}"
 )
 STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}.pulse{opacity:0}}"
 
-ICONS = {  # not in simple-icons
-    "mail": "M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5zm2.2.5 7.8 6.2L19.8 6zM4 8.2V18h16V8.2l-8 6.3z",
-    "linkedin": "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zm6.5 0h3.8v1.6h.06c.53-1 1.83-2 3.77-2 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z",
-}
-
-
 @lru_cache(maxsize=None)
-def _font(family: str) -> TTFont:
-    return TTFont(VENDOR / "fonts" / FONTS[family])
+def _font(file: str) -> TTFont:
+    return TTFont(VENDOR / "fonts" / file)
 
 
 def width(family: str, text: str, size: float, spacing: float = 0) -> float:
-    font = _font(family)
-    cmap, hmtx = font.getBestCmap(), font["hmtx"].metrics
-    units = sum(hmtx[cmap[ord(c)]][0] if ord(c) in cmap else 500 for c in text)
-    return units * size / font["head"].unitsPerEm + spacing * len(text)
+    total = 0.0
+    for c in text:
+        for file in FONTS[family]:
+            font = _font(file)
+            glyph = font.getBestCmap().get(ord(c))
+            if glyph:
+                total += font["hmtx"].metrics[glyph][0] / font["head"].unitsPerEm
+                break
+        else:
+            raise SystemExit(f"{family} has no {c!r}")
+    return total * size + spacing * len(text)
 
 
-def _embed(family: str, text: str) -> str:
-    font = TTFont(VENDOR / "fonts" / FONTS[family])
-    options = subset.Options()
-    options.flavor = "woff2"
-    options.layout_features = ["kern", "liga"]
-    cutter = subset.Subsetter(options)
-    cutter.populate(text=text)
-    cutter.subset(font)
-    out = io.BytesIO()
-    font.flavor = "woff2"
-    font.save(out)
-    # name the real style and weight, or browsers slant and thicken the letters a second time
-    style = "italic" if family == "IS" else "normal"
-    return (f"@font-face{{font-family:{family};font-style:{style};font-weight:100 900;src:url(data:font/woff2;base64,"
-            f"{base64.b64encode(out.getvalue()).decode()}) format('woff2')}}")
+def _embed(family: str, letters: str) -> str:
+    faces, left = [], set(letters) - {"\n"}
+    for file in FONTS[family]:
+        have = {c for c in left if ord(c) in _font(file).getBestCmap()}
+        left -= have
+        if not have:
+            continue
+        font = TTFont(VENDOR / "fonts" / file)
+        options = subset.Options()
+        options.layout_features = ["kern", "liga"]
+        cutter = subset.Subsetter(options)
+        cutter.populate(text="".join(sorted(have)))
+        cutter.subset(font)
+        out = io.BytesIO()
+        font.flavor = "woff2"
+        font.save(out)
+        style = "italic" if family == "IS" else "normal"  # or browsers slant the letters a second time
+        only = "" if file == FONTS[family][0] else "unicode-range:" + ",".join(f"U+{ord(c):X}" for c in sorted(have)) + ";"
+        faces.append(f"@font-face{{font-family:{family};font-style:{style};font-weight:100 900;{only}"
+                     f"src:url(data:font/woff2;base64,{base64.b64encode(out.getvalue()).decode()}) format('woff2')}}")
+    return "".join(faces)
 
 
 def text(family: str, x: float, y: float, size: float, fill: str, s: str, anchor: str = "", spacing: float = 0, extra: str = "") -> str:
@@ -98,32 +100,40 @@ def wrap(family: str, s: str, size: float, limit: float) -> list[str]:
     return lines + [cur]
 
 
-def balance(family: str, s: str, size: float, limit: float) -> list[str]:
-    """Wrap into lines of similar length, so no single word is left hanging."""
-    lines = wrap(family, s, size, limit)
-    while limit > 20 and len(wrap(family, s, size, limit - 4)) == len(lines):
-        limit -= 4
-    return wrap(family, s, size, limit)
-
-
 def icon(slug: str, x: float, y: float, size: float, fill: str) -> str:
-    d = ICONS.get(slug)
-    if d is None:
-        d = re.search(r'<path d="([^"]+)"', (VENDOR / "icons" / f"{slug}.svg").read_text(encoding="utf8")).group(1)
+    d = re.search(r'<path d="([^"]+)"', (VENDOR / "icons" / f"{slug}.svg").read_text(encoding="utf8")).group(1)
     return f'<path transform="translate({x:g} {y:g}) scale({size / 24:.4f})" d="{d}" fill="{fill}"/>'
 
 
-def art(slug: str, x: float, y: float, height: float) -> tuple[str, str, float]:
-    """A drawing from the portfolio: its markup, the motion it needs, and how wide it is."""
+# the part of each drawing that still reads at the size of an app icon
+CROPS = {"markdock": "8 0 186 186", "sonora": "12 16 128 128", "printdock": "22 22 156 156",
+         "suryacast": "4 2 192 192", "isl": "6 6 186 186", "kala": "4 4 192 192"}
+
+
+def tile(slug: str, x: float, y: float, size: float) -> tuple[str, str]:
+    """A project's drawing from the portfolio as a small tile, and the motion it needs."""
     raw = (VENDOR / "art" / f"{slug}.svg").read_text(encoding="utf8")
-    w, h = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', raw).groups())
-    raw = re.sub(r'^<svg[^>]*viewBox="([^"]+)"[^>]*>', rf'<svg x="{x:g}" y="{y:g}" width="{height * w / h:g}" height="{height:g}" viewBox="\1">', raw)
+    pad = size * .1
+    raw = re.sub(r"<text.*?</text>", "", raw, flags=re.S)  # far too small to read here
+    raw = re.sub(r"^<svg[^>]*>", f'<svg x="{x + pad:g}" y="{y + pad:g}" width="{size - 2 * pad:g}" height="{size - 2 * pad:g}" viewBox="{CROPS[slug]}">', raw)
     used = set(re.findall(r"emb-[a-z0-9-]+", raw))
     rules = (VENDOR / "art" / "motion.css").read_text(encoding="utf8").splitlines()
     css = [r for r in rules if any(re.match(rf"\.{u}[ :]", r) for u in used)]
     names = set(re.findall(r"animation: (emb-[a-z0-9-]+)", "".join(css)))
     css += [r for r in rules if any(r.startswith(f"@keyframes {n} ") for n in names)]
-    return raw, "".join(css), height * w / h
+    back = ('<defs><linearGradient id="t" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#1e2650"/><stop offset="1" stop-color="#0b0d18"/></linearGradient></defs>'
+            f'<rect x="{x:g}" y="{y:g}" width="{size:g}" height="{size:g}" rx="{size * .24:.1f}" fill="url(#t)"/>')
+    return back + raw, "".join(css)
+
+
+def arrow(x: float, y: float, colour: str, size: float = 7, down: bool = False) -> str:
+    """Drawn, so it looks the same on every computer. (x, y) is its bottom left corner."""
+    d = f"M{size / 2} {-size - 1}V0M.5 {-size / 2 + .5}L{size / 2} 0L{size - .5} {-size / 2 + .5}" if down else f"M0 0L{size} {-size}M{size * .2:.1f} {-size}H{size}V{-size * .2:.1f}"
+    return f'<path transform="translate({x:.1f} {y:.1f})" d="{d}" stroke="{colour}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def rule(y: float, x0: float, x1: float, t: dict) -> str:
+    return f'<path d="M{x0:g} {y:g}H{x1:g}" stroke="{t["line"]}"/>'
 
 
 def signature(x: float, y: float, w: float, fill: str, start: float, seconds: float, weight: float = 1.0) -> str:
@@ -137,26 +147,10 @@ def signature(x: float, y: float, w: float, fill: str, start: float, seconds: fl
     return f'<g transform="translate({x:g} {y:g}) scale({k:.4f})" stroke="{fill}" stroke-linecap="round">{"".join(out)}</g>'
 
 
-def halftone(x0: float, y0: float, w: float, h: float, cx: float, cy: float, reach: float, fill: str, opacity: float, step: float = 11) -> str:
-    dots = []
-    for r in range(int(h / step) + 1):
-        for c in range(int(w / step) + 1):
-            x, y = x0 + c * step + (step / 2 if r % 2 else 0), y0 + r * step
-            size = 3.1 * (1 - (((x - cx) / reach) ** 2 + ((y - cy) / (reach * 0.62)) ** 2) ** 0.5)
-            if size > 0.35 and x < x0 + w:
-                dots.append(f"M{x - size:.1f} {y:.1f}a{size:.1f} {size:.1f} 0 1 0 {2 * size:.1f} 0a{size:.1f} {size:.1f} 0 1 0 {-2 * size:.1f} 0z")
-    return f'<path d="{"".join(dots)}" fill="{fill}" opacity="{opacity}"/>'
-
-
-def panel(w: float, h: float, t: dict, r: float = 18) -> str:
-    return (f'<defs><linearGradient id="bg" x1="0" y1="0" x2=".55" y2="1"><stop stop-color="{t["bg"][0]}"/><stop offset=".75" stop-color="{t["bg"][1]}"/></linearGradient></defs>'
-            f'<rect x=".5" y=".5" width="{w - 1:g}" height="{h - 1:g}" rx="{r}" fill="url(#bg)" stroke="{t["edge"]}"/>')
-
-
 def svg(w: float, h: float, body: str, css: str = "", title: str = "") -> str:
     fonts = ""
     for family in FONTS:
-        parts = re.findall(rf'<(text|tspan)[^>]*(?:class="{family}[" ]|font-family="{family}")[^>]*>(.*?)</\1>', body, re.S)
+        parts = re.findall(rf'<(text|tspan)[^>]*class="{family}"[^>]*>(.*?)</\1>', body, re.S)
         parts = [p[1] for p in parts]
         letters = unescape(re.sub(r"<[^>]+>", "", "".join(parts)))
         if letters:

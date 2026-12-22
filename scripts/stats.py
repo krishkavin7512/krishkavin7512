@@ -12,10 +12,10 @@ import math
 import os
 import sys
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from kit import BLUE, BLUE_SOFT, THEMES, panel, svg, text, width
+from kit import BLUE, BLUE_SOFT, THEMES, rule, svg, text, width
 
 QUERY = """
 query($login: String!) {
@@ -62,56 +62,55 @@ def summarise(user: dict, login: str) -> dict:
     rest = 1 - sum(s for _, s in langs)
     return dict(total=cal["totalContributions"], weeks=[sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]][-52:],
                 langs=langs + ([("Other", rest)] if rest > .005 else []),
-                rows=[("Public repos", str(sum(r["name"].lower() != login.lower() for r in user["repositories"]["nodes"]))),
-                      ("Team repos", str(user["repositoriesContributedTo"]["totalCount"])), ("Busiest day", DAYS[active.index(max(active))])])
+                rows=[("contributions in 12 months", f"{cal['totalContributions']:,}"), ("public repos", str(sum(r["name"].lower() != login.lower() for r in user["repositories"]["nodes"]))),
+                      ("team repos", str(user["repositoriesContributedTo"]["totalCount"])), ("busiest day", DAYS[active.index(max(active))])])
 
 
-def chart(weeks: list[int], x: float, y: float, w: float, h: float, t: dict) -> str:
-    """One bar per week. Heights use a square root, so quiet weeks stay visible beside a very busy one."""
-    top, step, b = math.sqrt(max(weeks) or 1), w / len(weeks), [f'<path d="M{x} {y + h + .5}H{x + w}" stroke="{t["line"]}"/>']
-    for i, n in enumerate(weeks):
-        bh = h * math.sqrt(n) / top
-        if n:
-            b.append(f'<rect x="{x + i * step:.1f}" y="{y + h - bh:.1f}" width="{step * .62:.1f}" height="{bh:.1f}" rx="1.5" fill="{t["blue"]}"/>')
-    return "".join(b)
+def chart(weeks: list[int], y: float, w: float, h: float, t: dict) -> str:
+    """One point per week. Heights use a square root, so quiet weeks stay visible beside a very busy one."""
+    top = math.sqrt(max(weeks) or 1)
+    pts = [(w * i / (len(weeks) - 1), y + h - (h - 2) * math.sqrt(n) / top) for i, n in enumerate(weeks)]
+    line = "M" + "L".join(f"{px:.1f} {py:.1f}" for px, py in pts)
+    return (f'<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{t["blue"]}" stop-opacity=".22"/><stop offset="1" stop-color="{t["blue"]}" stop-opacity="0"/></linearGradient></defs>'
+            f'<path d="{line}L{w} {y + h}L0 {y + h}Z" fill="url(#a)"/>{rule(y + h + .5, 0, w, t)}<path d="{line}" stroke="{t["blue"]}" stroke-width="1.4" stroke-linejoin="round"/>')
 
 
-def languages(langs: list, x: float, y: float, w: float, t: dict) -> tuple[str, float]:
-    colours = [BLUE, BLUE_SOFT, t["fg"], "#b4baff" if t is THEMES["dark"] else "#a9a596", "#4a5080", t["line"]]
-    b, cx = [f'<clipPath id="l"><rect x="{x}" y="{y}" width="{w}" height="10" rx="5"/></clipPath><g clip-path="url(#l)">'], x
+def languages(langs: list, y: float, w: float, t: dict) -> tuple[str, float]:
+    dark = t is THEMES["dark"]
+    colours = [BLUE, BLUE_SOFT, t["fg"], "#b4baff" if dark else "#b0b3c4", "#4a5080" if dark else "#4a5080", t["line"]]
+    b, x = [f'<clipPath id="l"><rect y="{y}" width="{w}" height="4" rx="2"/></clipPath><g clip-path="url(#l)">'], 0.0
     for (_, share), c in zip(langs, colours):
-        b.append(f'<rect x="{cx:.1f}" y="{y}" width="{w * share + .5:.1f}" height="10" fill="{c}"/>')
-        cx += w * share
+        b.append(f'<rect x="{x:.1f}" y="{y}" width="{w * share + .5:.1f}" height="4" fill="{c}"/>')
+        x += w * share
     b.append("</g>")
-    lx, ly = x, y + 34
+    x, y = 0.0, y + 25
     for (name, share), c in zip(langs, colours):
         label = f"{name} {share * 100:.0f}%"
-        need = 14 + width("GM", label, 11.5) + 16
-        if lx + need - 16 > x + w:
-            lx, ly = x, ly + 22
-        b.append(f'<circle cx="{lx + 4:.1f}" cy="{ly - 4}" r="4" fill="{c}"/>' + text("GM", round(lx + 14, 1), ly, 11.5, t["sub"], label))
-        lx += need
-    return "".join(b), ly
+        need = 12 + width("MR", label, 12.5) + 18
+        if x + need - 18 > w:
+            x, y = 0.0, y + 21
+        b.append(f'<circle cx="{x + 3:.1f}" cy="{y - 4}" r="3" fill="{c}"/>' + text("MR", round(x + 12, 1), y, 12.5, t["sub"], label))
+        x += need
+    return "".join(b), y
 
 
 def draw(s: dict, t: dict, phone: bool) -> str:
-    w, h, pad = (400, 540, 24) if phone else (846, 300, 34)
-    stamp = "Updated " + datetime.now(timezone.utc).strftime("%d %b %Y").lstrip("0")
-    left = w - 2 * pad if phone else 236
-    b = [text("GM", pad, 46, 11, t["dim"], "LAST 12 MONTHS", spacing=1.4),
-         text("MS", pad - 2, 112, 58, t["fg"], f"{s['total']:,}"), text("IS", pad, 144, 27, t["blue"], "contributions")]
-    for i, (k, v) in enumerate(s["rows"]):
-        y = 188 + i * 32
-        b += [f'<path d="M{pad} {y - 21}H{pad + left}" stroke="{t["line"]}"/>', text("GM", pad, y, 12, t["dim"], k), text("GM", pad + left, y, 12, t["fg"], v, "end")]
+    w, cols, size = (308, 2, 25) if phone else (846, 4, 32)
+    b = []
+    for i, (label, value) in enumerate(s["rows"]):
+        x, y = i % cols * (178 if phone else w / cols), i // cols * 64  # the first phone column holds the longest label
+        b += [text("MM", x, y + 30, size, t["fg"], value, spacing=round(-.02 * size, 2)), text("MR", x, y + 50, 12.5, t["dim"], label)]
+    y = 64 * math.ceil(len(s["rows"]) / cols) + 8
+    b.append(chart(s["weeks"], y, w, 60, t))
+    body, y = languages(s["langs"], y + 84, w, t)
+    stamp = "Updated " + datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%d %b %Y").lstrip("0")
+    b.append(body)
     if phone:
-        b.append(chart(s["weeks"], pad, 296, w - 2 * pad, 104, t))
-        body, _ = languages(s["langs"], pad, 430, w - 2 * pad, t)
-        b += [body, text("GM", pad, h - 22, 10.5, t["dim"], stamp)]
+        y += 24
+        b.append(text("MR", 0, y, 11.5, t["dim"], stamp))
     else:
-        x = 322
-        b += [text("GM", w - pad, 46, 11, t["dim"], stamp, "end"), text("GM", x, 46, 11, t["dim"], "WEEK BY WEEK", spacing=1.4), chart(s["weeks"], x, 76, w - pad - x, 120, t)]
-        b.append(languages(s["langs"], x, 224, w - pad - x, t)[0])
-    return svg(w, h, panel(w, h, t) + "".join(b), title=f"{s['total']:,} contributions in the last 12 months")
+        b.append(text("MR", w, y, 12.5, t["dim"], stamp, "end"))
+    return svg(w, y + 8, "".join(b), title=f"{s['total']:,} contributions in the last 12 months")
 
 
 def main() -> None:
