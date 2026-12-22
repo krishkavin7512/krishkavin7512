@@ -1,73 +1,52 @@
-<!--
-  Kavin Krish Vijay · github.com/krishkavin7512
-  Static SVGs  →  python scripts/build.py
-  Telemetry + snake  →  .github/workflows/profile.yml (nightly, output branch)
--->
+<!-- Drawn by scripts/build.py. Edit the lists there, not this file. The numbers panel is redrawn nightly by .github/workflows/profile.yml -->
 
-<div align="center">
-  <img src="./assets/hero.svg" width="100%" alt="A terminal session: an AI agent ships 'kavin', a training run converges to 92.2% validation accuracy, and prints a model card. Kavin Krish Vijay: applied ML × full-stack, B.Tech CSE at SRM IST '28, Chennai, open to internships. Vibe-coded speed. Engineered depth." />
-</div>
+<p align="center"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/hero-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/hero-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img src="./assets/hero-light.svg" width="100%" alt="Kavin Krish Vijay. Machine Learning and Full-Stack Engineer. I build intelligent software, end to end. Chennai. Open to internships 2027."></picture></p>
 
-<br/>
-
-<img src="./assets/h-shipped.svg" width="100%" alt="01 / shipped" />
+<p><br><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-work-dark.svg"><img src="./assets/h-work-light.svg" height="48" alt="Selected work"></picture></p>
 
 <p align="center">
-  <a href="https://github.com/krishkavin7512/DevTrails"><img src="./assets/card-raincheck.svg" width="49%" alt="RainCheck: parametric income insurance for India's food-delivery riders. Guidewire DEVTrails 2026, phase 2 shipped. I built the Flutter rider app." /></a>
-  <a href="https://github.com/VishaalPillay/WSF"><img src="./assets/card-wsf.svg" width="49%" alt="WSF: AI women's safety framework with risk zones, safe routing and automatic SOS. I rebuilt location tracking and unified the Supabase schema." /></a>
+<a href="https://kavin-dev-portfolio.vercel.app/work/markdock"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-markdock-dark.svg"><img src="./assets/card-markdock-light.svg" width="415" alt="MarkDock: Teachers scan hand-marked papers and the marks sheet fills itself in. 48 pages sorted into 12 scripts in testing."></picture></a>
+<a href="https://kavin-dev-portfolio.vercel.app/work/sonora"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-sonora-dark.svg"><img src="./assets/card-sonora-light.svg" width="415" alt="Sonora: A Discord music bot that plays the song, not the music video. ~3 s from picking a song to hearing it."></picture></a>
+<br>
+<a href="https://krishkavin7512.github.io/MarkDock/"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/l-markdock-0-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/l-markdock-0-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/l-markdock-0-dark.svg"><img src="./assets/l-markdock-0-light.svg" height="46" alt="MarkDock live site"></picture></a>
+<a href="https://github.com/krishkavin7512/MarkDock"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/l-markdock-1-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/l-markdock-1-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/l-markdock-1-dark.svg"><img src="./assets/l-markdock-1-light.svg" height="46" alt="MarkDock code"></picture></a>
+<a href="https://sonora-bot.vercel.app"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/l-sonora-0-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/l-sonora-0-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/l-sonora-0-dark.svg"><img src="./assets/l-sonora-0-light.svg" height="46" alt="Sonora live site"></picture></a>
+<a href="https://github.com/krishkavin7512/Sonora"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/l-sonora-1-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/l-sonora-1-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/l-sonora-1-dark.svg"><img src="./assets/l-sonora-1-light.svg" height="46" alt="Sonora code"></picture></a>
 </p>
+
 <p align="center">
-  <a href="https://github.com/krishkavin7512/Indian-Sign-Language-Detection-System"><img src="./assets/card-isl.svg" width="49%" alt="ISL Recognition: real-time Indian Sign Language recognition, 92.2% validation accuracy on 296 signs. Solo build: model, API and UI." /></a>
-  <a href="https://github.com/GoutamAdityan/PRO-TECHT"><img src="./assets/card-protecht.svg" width="49%" alt="Pro-Techt: service-center portal with warranty tracking, OCR and barcode capture, chat and SLA analytics. Vibe-coded with Lovable and Supabase." /></a>
+<a href="https://kavin-dev-portfolio.vercel.app/work/printdock"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-printdock-dark.svg"><img src="./assets/card-printdock-light.svg" width="415" alt="PrintDock: One Windows app to print, scan and look after a Canon home printer. 5 → 1 Canon programs replaced by one app."></picture></a>
+<a href="https://kavin-dev-portfolio.vercel.app/work/suryacast"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-suryacast-dark.svg"><img src="./assets/card-suryacast-light.svg" width="415" alt="SuryaCast: Forecasts the solar electricity any Indian rooftop will make this week. 48% less error than a standard formula."></picture></a>
+<br>
+<a href="https://github.com/krishkavin7512/PrintDock/releases/latest"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/l-printdock-0-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/l-printdock-0-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/l-printdock-0-dark.svg"><img src="./assets/l-printdock-0-light.svg" height="46" alt="PrintDock download"></picture></a>
+<a href="https://github.com/krishkavin7512/PrintDock"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/l-printdock-1-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/l-printdock-1-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/l-printdock-1-dark.svg"><img src="./assets/l-printdock-1-light.svg" height="46" alt="PrintDock code"></picture></a>
+<a href="https://suryacast.vercel.app"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/l-suryacast-0-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/l-suryacast-0-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/l-suryacast-0-dark.svg"><img src="./assets/l-suryacast-0-light.svg" height="46" alt="SuryaCast live site"></picture></a>
+<a href="https://github.com/krishkavin7512/SuryaCast"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/l-suryacast-1-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/l-suryacast-1-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/l-suryacast-1-dark.svg"><img src="./assets/l-suryacast-1-light.svg" height="46" alt="SuryaCast code"></picture></a>
 </p>
 
-<br/>
+<p align="center">
+<a href="https://kavin-dev-portfolio.vercel.app/work/isl-recognition"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-isl-dark.svg"><img src="./assets/card-isl-light.svg" width="415" alt="ISL Recognition: Real-time Indian Sign Language recognition in the browser. 92.2% validation accuracy on 296 signs."></picture></a>
+<a href="https://kavin-dev-portfolio.vercel.app/work/kala"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-kala-dark.svg"><img src="./assets/card-kala-light.svg" width="415" alt="KALĀ: An imagination playground, made to push the limits of my animation. 5,000 yrs of Indian art, in three journeys."></picture></a>
+<br>
+<a href="https://github.com/krishkavin7512/ISL-Recognition"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/l-isl-0-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/l-isl-0-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/l-isl-0-dark.svg"><img src="./assets/l-isl-0-light.svg" height="46" alt="ISL code"></picture></a>
+<a href="https://kala-indianart.vercel.app"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/l-kala-0-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/l-kala-0-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/l-kala-0-dark.svg"><img src="./assets/l-kala-0-light.svg" height="46" alt="KALĀ live site"></picture></a>
+<a href="https://github.com/krishkavin7512/Kala-Indian-Art"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/l-kala-1-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/l-kala-1-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/l-kala-1-dark.svg"><img src="./assets/l-kala-1-light.svg" height="46" alt="KALĀ code"></picture></a>
+</p>
 
-<img src="./assets/h-stack.svg" width="100%" alt="02 / stack" />
+<p align="center"><a href="https://kavin-dev-portfolio.vercel.app/work"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/b-all-dark.svg"><img src="./assets/b-all-light.svg" height="46" alt="See all 16 projects"></picture></a></p>
 
-<div align="center">
-  <img src="./assets/stack.svg" width="100%" alt="Languages: Python, TypeScript, JavaScript, Dart. ML and CV: TensorFlow, scikit-learn, XGBoost, MediaPipe, OpenCV, pandas, NumPy. Backend: FastAPI, Flask, Express, Celery, Redis. Frontend: React, Next.js, Vite, Tailwind, Framer Motion. Mobile: Flutter, Firebase, Mapbox. Data and infra: Supabase, MongoDB, SQLite, Docker, Vercel, GitHub Actions. Vibe stack: Claude Code, Cursor, Antigravity, Gemini CLI, Codex, Copilot, Lovable." />
-</div>
+<p><br><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-tools-dark.svg"><img src="./assets/h-tools-light.svg" height="48" alt="Main tools"></picture></p>
 
-<br/>
+<p align="center"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="./assets/stack-phone-dark.svg"><source media="(max-width: 820px)" srcset="./assets/stack-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg"><img src="./assets/stack-light.svg" width="100%" alt="Machine Learning: TensorFlow, scikit-learn, MediaPipe. Backend: Python, FastAPI, Node.js. Frontend: TypeScript, React, Next.js, GSAP. Mobile & Desktop: Flutter, Electron. Data & Infra: Supabase, MongoDB, Docker"></picture></p>
 
-<img src="./assets/h-telemetry.svg" width="100%" alt="03 / telemetry" />
+<p><br><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-numbers-dark.svg"><img src="./assets/h-numbers-light.svg" height="48" alt="In numbers"></picture></p>
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/krishkavin7512/krishkavin7512/output/telemetry.svg" width="100%" alt="Live GitHub stats: contributions over the last year, streaks, weekly activity and top languages." />
-  <br/><br/>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krishkavin7512/krishkavin7512/output/snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/krishkavin7512/krishkavin7512/output/snake-light.svg" />
-    <img src="https://raw.githubusercontent.com/krishkavin7512/krishkavin7512/output/snake-dark.svg" width="100%" alt="A snake eating my contribution graph." />
-  </picture>
-</div>
+<p align="center"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krishkavin7512/krishkavin7512/output/stats-phone-dark.svg"><source media="(max-width: 820px)" srcset="https://raw.githubusercontent.com/krishkavin7512/krishkavin7512/output/stats-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krishkavin7512/krishkavin7512/output/stats-dark.svg"><img src="https://raw.githubusercontent.com/krishkavin7512/krishkavin7512/output/stats-light.svg" width="100%" alt="Contributions over the last year, week by week, and the languages used most."></picture></p>
 
-<br/>
+<p><br><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-hello-dark.svg"><img src="./assets/h-hello-light.svg" height="48" alt="Say hello"></picture></p>
 
-<img src="./assets/h-connect.svg" width="100%" alt="04 / connect" />
-
-<div align="center">
-  <img src="./assets/footer.svg" width="100%" alt='git commit -m "let&apos;s build something real" — 1 team changed, 1 engineer inserted(+)' />
-  <br/><br/>
-  <a href="mailto:krishkavin7512@gmail.com"><img src="./assets/btn-mail.svg" height="44" alt="Email krishkavin7512@gmail.com" /></a>
-  <a href="https://www.linkedin.com/in/kavin-krish-vijayakumar-029526277/"><img src="./assets/btn-linkedin.svg" height="44" alt="LinkedIn" /></a>
-  <a href="https://kavin-dev-portfolio.vercel.app/"><img src="./assets/btn-portfolio.svg" height="44" alt="Portfolio" /></a>
-</div>
-
-<br/>
-
-<details>
-<summary><sub>plain-text version</sub></summary>
-<br/>
-
-**Kavin Krish Vijay**: applied ML × full-stack engineer, B.Tech CSE at SRM IST ('28), Chennai. Vibe-coded speed, engineered depth: I ship with AI agents, then I read every line they write.
-
-- **RainCheck** ([repo](https://github.com/krishkavin7512/DevTrails)): parametric income insurance for food-delivery riders, Guidewire DEVTrails 2026. I built the Flutter rider app.
-- **WSF** ([repo](https://github.com/VishaalPillay/WSF)): AI women's safety framework with risk zones, safe routing and auto-SOS. I rebuilt location tracking and unified the Supabase schema.
-- **ISL Recognition** ([repo](https://github.com/krishkavin7512/Indian-Sign-Language-Detection-System)): real-time Indian Sign Language recognition, 92.2% val accuracy on 296 signs. Solo build.
-- **Pro-Techt** ([repo](https://github.com/GoutamAdityan/PRO-TECHT)): service-center portal with warranty tracking, OCR + barcode capture and SLA analytics.
-
-Open to internships · [krishkavin7512@gmail.com](mailto:krishkavin7512@gmail.com) · [LinkedIn](https://www.linkedin.com/in/kavin-krish-vijayakumar-029526277/) · [Portfolio](https://kavin-dev-portfolio.vercel.app/)
-
-</details>
+<p>
+<a href="https://kavin-dev-portfolio.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/b-portfolio-dark.svg"><img src="./assets/b-portfolio-light.svg" height="46" alt="Portfolio"></picture></a>
+<a href="https://www.linkedin.com/in/kavin-krish-vijayakumar-029526277/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/b-linkedin-dark.svg"><img src="./assets/b-linkedin-light.svg" height="46" alt="LinkedIn"></picture></a>
+<a href="mailto:krishkavin7512@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/b-email-dark.svg"><img src="./assets/b-email-light.svg" height="46" alt="Email"></picture></a>
+</p>
